@@ -24,19 +24,17 @@ Summarize what you learned about the project context. If an idea draft was found
 
 ### Step 2: Clarification Questions
 
-Ask the user 8-12 key questions using AskUserQuestion to understand:
-- **Product Background**: What problem does this solve? What is the current pain point?
-- **Target Users**: Who are the primary and secondary users?
-- **Market Context**: What is the target market? What is the estimated market size (TAM/SAM/SOM)?
-- **Competitive Landscape**: Who are the main competitors? What are their strengths and weaknesses? How does this differentiate?
+Apply `skills/shared/user-centric-ux.md`: ask **only** the questions you cannot already infer from the scan or idea draft, state inferred defaults as explicit assumptions the user can correct, and phrase questions in plain everyday scenario terms rather than methodology or engineering jargon. Key areas to cover where still unknown:
+- **Product Background**: What problem does this solve? What frustrates users today?
+- **Target Users**: Who are the primary and secondary users, and how comfortable are they with technology?
+- **Market Context**: What is the target market and estimated opportunity (if this is a new product or business case)?
+- **Competitive Landscape**: What do users do today instead (competitors or manual workarounds), and why is it insufficient?
 - **Demand Evidence**: What evidence exists that this is a real need (not a pseudo-requirement)? (user research, surveys, support tickets, usage analytics, waitlist signups, etc.)
-- **Core Value Proposition**: What is the unique value this delivers? Why can't competitors easily replicate it?
-- **Business Goals**: What business metrics should this improve? What is the estimated revenue impact or cost savings?
-- **Technical Feasibility**: Has a proof of concept been built? Are the required technologies mature?
-- **Resource Feasibility**: Is the team available? Is budget allocated? Is the timeline realistic?
+- **Core Value Proposition**: What is the unique value this delivers? Why would someone switch?
+- **Business Goals**: What business or user outcomes should this improve?
+- **Feasibility & Constraints**: Known timeline, budget, team, or technical constraints.
 - **Scope & Boundaries**: What is explicitly in-scope and out-of-scope?
-- **Constraints**: Are there technical, timeline, or budget constraints?
-- **Success Criteria**: How will success be measured?
+- **Success Criteria**: How will we tell after launch that this actually worked?
 
 Wait for user responses before proceeding.
 
@@ -73,6 +71,7 @@ Your task is to generate a professional Product Requirements Document (PRD) for:
 
 Read the generation instructions at:
 `skills/prd-generation/references/generation-instructions.md`
+And for human-facing features, follow `skills/shared/user-centric-ux.md` so personas, user stories, capabilities, and §13 User Journey (including first-time/empty state and plain-language error recovery) are written from an everyday user's perspective without leaked engineering jargon.
 
 Follow every instruction completely. Generate market research with cited sources, feasibility analysis with honest verdicts, and measurable KPIs.
 

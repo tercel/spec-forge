@@ -38,6 +38,8 @@ Summarize what you learned about the project context (structure, tech stack, arc
 
 ### Step 2: Clarification Questions
 
+Apply `skills/shared/user-centric-ux.md`: infer every answer you can from the codebase and upstream docs first, state those inferences as explicit assumptions, and match the user's vocabulary (translate technical trade-offs into concrete experience/cost/timeline choices with a recommended default if the user is non-technical).
+
 **Upstream mode** (PRD/SRS found): Ask the user only 3-5 questions — most design inputs exist in the upstream docs. Only ask about gaps:
 - **Architecture Preference**: Preferred architecture style? Any existing patterns to follow?
 - **Technical Constraints**: Are there specific technology choices mandated or forbidden?
@@ -127,7 +129,7 @@ CRITICAL: Follow the Anti-Shortcut Rules strictly. Do not present only one solut
 2. Generate feature specs in `docs/features/` — one per component in §8.1 Component Overview, plus `docs/features/overview.md`
 3. Return: file path, 3-5 sentence summary, number of components designed, number of feature specs generated, number of API endpoints
 
-CRITICAL: Follow Step 5 (Generate Feature Specs) from generation-instructions.md. Also read `skills/tech-design-generation/SKILL.md` Step 7 for the Feature Spec Template format. Each feature spec must contain implementation-level detail (method signatures, logic steps, field mappings), NOT just section headings. The feature specs are the primary deliverable for code-forge consumption.
+CRITICAL: Follow Step 5 (Generate Feature Specs) from generation-instructions.md. Also read `skills/tech-design-generation/SKILL.md` Step 7 for the Feature Spec Template format and `skills/shared/user-centric-ux.md` for human-facing components. Each feature spec must contain implementation-level detail (method signatures, logic steps, field mappings), NOT just section headings — and for human-facing components, must carry forward empty/loading/error states, plain-language error copy, input forgiveness, and undo/confirmation into testable P0/P1 Acceptance Criteria. The feature specs are the primary deliverable for code-forge consumption.
 
 ---
 

@@ -30,23 +30,24 @@ Summarize what you learned about the project context (structure, tech stack). Ke
 
 ### Step 2: Clarification Questions
 
+Apply `skills/shared/user-centric-ux.md`: infer every answer you can first, state sensible defaults as assumptions the user can correct, and phrase questions in plain scenario/experience terms (unless the user already speaks in engineering terms).
+
 **Chain mode**: Ask the user only 2-3 questions — most answers exist in the upstream PRD. Only ask about areas the PRD does NOT cover:
-- **Functional Scope**: Which PRD features should be formalized into detailed requirements?
-- **Performance/Security specifics**: Only if the PRD lacks concrete numbers (e.g., response time targets, auth method)
+- **Functional Scope**: Which PRD capabilities should be formalized into detailed requirements?
+- **Experience, Speed & Security Expectations**: Only if the PRD lacks concrete expectations (e.g., how fast actions should feel, who can see/edit what, any undo/confirmation or empty-state rules)
 - **Anything else unclear**: Any gaps you noticed during scanning
 
-**Standalone mode**: Ask the user 5-8 key questions using AskUserQuestion:
-- **Product Goal**: What is this feature/system trying to achieve? What problem does it solve?
-- **Target Users and Roles**: Who are the primary users? What roles exist, and what may each role do — including what data each role may see?
-- **Feature Scope**: What are the main features and capabilities? **What is explicitly out of scope** — what might a reader reasonably assume is included but is not?
-- **Entity Lifecycles**: Do any entities have states (draft/submitted/approved, active/suspended/closed)? What transitions are legal, and what should happen when an illegal one is attempted?
-- **Performance Requirements**: What are the expected response times, throughput, concurrency levels? How would each be measured, and in what environment?
-- **Security Requirements**: What authentication, authorization, and data protection is needed?
-- **Data Requirements**: What data entities, relationships, and volumes are involved?
-- **Integration Requirements**: What external systems, APIs, or services must integrate? **What should happen when each is unavailable** — fail closed, fail open, serve stale data, or queue for retry?
-- **Acceptance**: Who accepts this work, in what environment, and what counts as a blocking defect versus a minor one?
+**Standalone mode**: Ask only the questions you cannot infer, using AskUserQuestion in plain everyday framing:
+- **Product Goal**: What is this feature trying to help users accomplish, and what problem does it solve?
+- **Target Users and Permissions**: Who uses this, how tech-savvy are they, and what may each role see or do?
+- **Feature Scope**: What must be included — and **what is explicitly NOT included** (things someone might assume are covered but aren't)?
+- **Workflow & Statuses**: Do records move through stages (like draft → submitted → approved)? What should happen if someone tries an out-of-order action?
+- **Speed & Scale Expectations**: How fast should actions feel (e.g., instant vs. brief loading indicator), and roughly how many people use it at peak?
+- **Security & Privacy**: Sign-in method, sensitive data handling, or compliance needs?
+- **Key Data & Integrations**: What main records are managed, and which external tools/services does it connect to? **If an external service is down**, should the feature block the action, retry later, or keep working with cached data?
+- **Acceptance**: Who signs off on delivery, where is it tested, and what counts as a release blocker versus a minor issue?
 
-Ask the ones whose answers you genuinely cannot infer from the scan or upstream documents. Where you can infer an answer, state it as an explicit assumption the user can correct rather than spending a question on it. The lifecycle, degradation, and acceptance questions are the ones most often skipped and most often disputed later — do not drop them just to keep the question count low.
+Ask the ones whose answers you genuinely cannot infer from the scan or upstream documents. Where you can infer an answer, state it as an explicit assumption the user can correct rather than spending a question on it. The workflow-status, outage-degradation, and acceptance questions are the ones most often skipped and most often disputed later — do not drop them just to keep the question count low.
 
 Wait for user responses before proceeding.
 
@@ -97,7 +98,8 @@ CRITICAL — this is the delivery contract, so the contractual sections are mand
 - **Input Field Rules** for every requirement that accepts input — type, required, constraints, default, boundary/rejection behavior. State exact values, never categories: "max 254 characters" not "reasonable length".
 - **§5.4 State Machines** for every entity with a lifecycle, including the **illegal-transition handling** table. Listing only the legal transitions leaves the implementer to invent the rest.
 - **§5.5 Permission Matrix** — role × operation × data scope, with the denial behavior (403 reveals the record exists, 404 conceals it) stated as a deliberate security decision.
-- **§5.6 Error Catalogue** — every anticipated failure as a distinct diagnosable code. `INTERNAL_ERROR` standing in for an anticipated condition fails review. For every external dependency, state the degradation behavior when it is unavailable.
+- **§5.6 Error Catalogue** — every anticipated failure as a distinct diagnosable code. `INTERNAL_ERROR` standing in for an anticipated condition fails review. Apply `skills/shared/user-centric-ux.md`: keep internal codes exact while writing `Actor-visible message` for non-technical human users in plain everyday language + a clear next action (never leaking raw codes, internal state names, or field names). For every external dependency, state the degradation behavior when it is unavailable.
+- **§8.1 User Interfaces** (when Human User is applicable) — cover the five everyday UI states (first-time/empty, loading/waiting, normal/success, recoverable error preserving user input, no-permission), everyday terminology guardrails, forgiving input/defaults, and destructive-action undo/confirmation.
 - **§10 Acceptance and Change Control** — what acceptance means per requirement class, the acceptance environment, and the change procedure.
 
 Where one genuinely does not apply — a requirement that takes no input needs no field-rule table — mark it N/A with a one-line reason rather than deleting the heading. A missing section reads as an oversight; a section marked "N/A: no entity in this feature has a lifecycle" reads as a decision. Every acceptance criterion must be objectively settleable: one whose pass/fail depends on reviewer judgement is a defect in the specification.

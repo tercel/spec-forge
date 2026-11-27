@@ -44,16 +44,18 @@ The project profile informs the decomposition: a monorepo with multiple apps has
 
 ### Step 2: Scope Interview
 
-Use AskUserQuestion to understand project boundaries. Ask only what you cannot already infer from the scan and the user's description, adapting based on answers — there is no fixed number of rounds.
+@../shared/user-centric-ux.md
+
+Use AskUserQuestion to understand project boundaries. Ask only what you cannot already infer from the scan and the user's description, adapting based on answers — there is no fixed number of rounds. Lead with user goals and everyday scenarios (avoid framing early questions around internal modules, schemas, or infrastructure unless the user already speaks in those terms).
 
 **Round 1 — The Shape:**
-- What are the main functional areas or modules of this project? (e.g., "auth, payments, notifications" or "it's a single API endpoint")
-- How big is this project in your mind — a single focused feature, or multiple related features?
+- What are the main things a user (or team) needs to accomplish with this? (e.g., "sign in, pay for an order, and receive notifications" or "just one focused workflow")
+- Does this feel like one self-contained capability, or several distinct workflows that could launch on their own?
 
 **Round 2 — Boundaries:**
-- Which parts could be developed and tested independently?
-- Which parts depend on each other? (e.g., "payments needs auth to exist first")
-- Are there shared foundations that multiple parts need? (data models, infrastructure, auth)
+- Which parts could be delivered and used independently without waiting for the rest?
+- Which parts rely on another part being ready first? (e.g., "checkout needs user sign-in first")
+- Are there common pieces that multiple parts share (such as accounts, shared records, or permissions)?
 
 **Round 3+ — Clarification (if needed):**
 - Follow up on anything unclear from rounds 1-2

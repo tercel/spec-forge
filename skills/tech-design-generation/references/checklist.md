@@ -52,8 +52,9 @@ Use this checklist to validate the Technical Design Document before finalizing. 
 - [ ] State machine transitions include guard conditions and side effects, not just from→to
 - [ ] Error taxonomy distinguishes client-retryable vs non-retryable errors clearly
 - [ ] No anticipated failure resolves to a generic 500 — duplicate-create, not-found, permission, state-guard, and constraint violations each return a distinct 4xx code with an actionable message (not "Internal Server Error")
-- [ ] User-facing error messages are actionable and leak no internals — no stack traces, SQL, raw driver exceptions, or PII in any message in §7.6, §7.7, or §9
-- [ ] Every error code is diagnosable: its message identifies the offending field/value or the specific business rule violated, so the caller knows what to fix without reading server logs
+- [ ] User-facing error messages are actionable and leak no internals — no stack traces, SQL, raw driver exceptions, or PII in any message in §7.6, §7.7, or §9; for non-technical human users (`skills/shared/user-centric-ux.md`), user-visible copy is plain everyday language with a concrete next step rather than raw error codes, internal state names, or field names
+- [ ] Every error code is diagnosable: its API/diagnostic payload identifies the offending field/value or the specific business rule violated, so callers/engineers know what to fix without reading server logs (while non-technical UI copy translates that cause into plain language)
+- [ ] Human-facing feature specs (`docs/features/*.md` for UI views, interactive flows, or CLI prompts) carry forward the SRS's everyday-user interaction contract (empty/loading/error states, plain-language error copy, input forgiveness/defaults, destructive-action undo/confirmation) into `Key Behaviors`, `Error Handling`, and testable P0/P1 Acceptance Criteria rows
 - [ ] All diagrams are clear, properly labeled, and have descriptive titles
 - [ ] API design follows RESTful conventions (or deviation is justified with a stated reason)
 - [ ] Performance targets are specific and measurable (not vague terms like "fast" or "scalable")

@@ -161,7 +161,7 @@ graph TD
 | [e.g., `quantity`] | integer | Yes | [e.g., 1 ≤ n ≤ 999] | — | [e.g., "0 or negative → `VAL_RANGE`; 1000+ → `VAL_RANGE`; non-integer → `VAL_TYPE`"] |
 | [e.g., `nickname`] | string | No | [e.g., 2–32 chars, Unicode letters/digits/underscore] | `null` | [e.g., "empty string is treated as absent, not as a validation error"] |
 
-> **Mandatory for any requirement that accepts input.** Every field an actor can supply gets a row. State the *exact* rule, not a category: "max 254 characters" not "reasonable length"; "1 ≤ n ≤ 999" not "a positive number". The rejection behavior column must name the specific error from the §5.6 Error Catalogue so that validation is verifiable rather than negotiable. Omit this block only for requirements that take no input (e.g., a scheduled job with no parameters), and say so explicitly rather than deleting the heading silently.
+> **Mandatory for any requirement that accepts input.** Every field an actor can supply gets a row. State the *exact* rule, not a category: "max 254 characters" not "reasonable length"; "1 ≤ n ≤ 999" not "a positive number". The rejection behavior column must name the specific error from the §5.6 Error Catalogue so that validation is verifiable rather than negotiable. For **human-facing inputs**, also note **forgiving normalization / UI prevention** before rejection wherever practical (e.g., trim leading/trailing spaces, auto-format separators, pre-fill sensible defaults, or use a picker instead of free-text format rules). Omit this block only for requirements that take no input (e.g., a scheduled job with no parameters), and say so explicitly rather than deleting the heading silently.
 
 **Main Flow:**
 1. [The actor performs action X — for agents: "The agent sends POST /api/v1/resource with JSON body {fields}"]
@@ -180,7 +180,7 @@ graph TD
   2. [The system shall return error response E — for agents: "return 422 with JSON {error_code, message, field, constraint} enabling programmatic retry decisions"]
   3. [The flow returns to step M]
 
-> **Error-flow rule:** Every operation error must report the **real, specific cause** of the failure. Each error flow specifies a distinct, diagnosable outcome — exactly which condition failed and the response the actor receives, with a message that names the actual cause (which field, which rule, which entity, which state) — never a vague "the operation failed" or a generic server error. Enumerate each *anticipated* failure as its own distinguishable flow. Failure types to cover wherever they apply: invalid input, a uniqueness violation (a record that already exists), a missing referenced entity, an invalid state transition, insufficient permission, resource-not-found, and any business-rule violation specific to this requirement. The goal is that the actor always learns precisely what went wrong and why, so the downstream tech-design can map each cause to a specific error code (never a generic 500).
+> **Error-flow rule (Dual-Track).** Every operation error must identify the **real, specific cause** for diagnostics (which field, which rule, which entity, which state) so downstream design can map each cause to its own specific error code (never a generic 500 or vague "operation failed"). At the same time, **separate diagnostics from human-facing copy**: for non-technical human actors, the displayed message must translate that cause into plain everyday language plus a clear next action (e.g., *"That email is already registered — sign in or reset your password instead."* rather than *"DUP_CONFLICT on field email"*); for API/agent actors, include structured diagnostic fields (`error_code`, `field`, `constraint`). Enumerate each *anticipated* failure as its own distinguishable flow: invalid input, uniqueness violation, missing referenced entity, invalid state transition, insufficient permission, resource-not-found, and any requirement-specific business-rule violation.
 
 **Postconditions:**
 - [State of the system after successful completion of the main flow]
@@ -321,11 +321,13 @@ stateDiagram-v2
 | `VAL_FORMAT` | [Input fails format validation] | [e.g., "Enter a valid email address."] | [e.g., "actor corrects input and retries"] | FR-[MOD]-001 |
 | `VAL_RANGE` | [Numeric input outside the declared bounds] | [e.g., "Quantity must be between 1 and 999."] | [e.g., "actor corrects input and retries"] | FR-[MOD]-001 |
 | `DUP_CONFLICT` | [Uniqueness constraint violated] | [e.g., "An account with this email already exists."] | [e.g., "offer sign-in or password reset"] | FR-[MOD]-002 |
-| `STATE_INVALID_TRANSITION` | [Transition not permitted from current state] | [Name the current state and the required precondition] | [e.g., "actor performs the prerequisite action first"] | §5.4 |
+| `STATE_INVALID_TRANSITION` | [Transition not permitted from current state] | [Plain-language prerequisite — e.g., "Please submit this request before approving it."] | [e.g., "actor performs the prerequisite action first"] | §5.4 |
 | `PERM_DENIED` | [Actor lacks the required permission] | [e.g., "You do not have permission to approve this request."] | [e.g., "actor requests access from an admin"] | §5.5 |
 | `DEP_UNAVAILABLE` | [A required downstream dependency is unreachable] | [e.g., "Payment processing is temporarily unavailable. Your cart has been saved."] | [**Degradation:** state what still works, whether the operation is queued for retry, and the retry window] | FR-[MOD]-00N |
 
 > **No generic failures.** `INTERNAL_ERROR` is not an acceptable entry for any *anticipated* condition. Every failure mode enumerated in an alternative flow must appear here as a distinct, diagnosable code. A catalogue that collapses distinct causes into one code makes the failure untestable and pushes diagnosis onto the actor.
+>
+> **Dual-track wording for human actors.** Keep `Error code` and `Trigger condition` precise for engineering/QA/API consumers, while writing `Actor-visible message` for non-technical human users in plain everyday language that explains **(1) what happened** without exposing internal codes, field names, or state enums, and **(2) what to do next** (matching `Recovery / degradation`). Never wipe the user's entered form data when showing a recoverable error. For developer tools (CLI/SDK/API), include the exact flag/field and a concrete fix example.
 >
 > **Degradation is a requirement, not a nicety.** For every dependency this feature relies on, specify what happens when it is unavailable: fail closed, fail open, serve stale data (and how stale is acceptable), or queue for retry (and for how long). Leaving this unspecified means the behavior under partial outage is whatever the implementation happens to do.
 
@@ -479,6 +481,23 @@ stateDiagram-v2
 | **Target**               | [e.g., WCAG 2.1 Level AA]                               |
 | **Threshold Rationale**  | [Why AA and not AAA — e.g., "AA is the legal baseline for ADA and EN 301 549 compliance; AAA would require restricting certain design patterns (e.g., no time limits at all) that conflict with the real-time collaboration features"] |
 | **Measurement**          | [e.g., Automated accessibility audit + manual testing]  |
+| **Verification**         | [e.g., "Test + Inspection: axe-core automated scan (0 critical/serious) + keyboard-only walkthrough on staging"] |
+
+**Description:**
+[The system shall ... ]
+
+#### NFR-USB-002: [Everyday-User Learnability & Error Recovery — include when Human User is applicable]
+
+| Field                    | Value                                                   |
+|--------------------------|---------------------------------------------------------|
+| **ID**                   | NFR-USB-002                                             |
+| **Title**                | [e.g., First-Time Task Completion Without Documentation]|
+| **Priority**             | P0 / P1 / P2                                           |
+| **Metric**               | [e.g., Steps/time for a first-time non-technical user to complete core task without external docs; zero internal jargon in UI copy] |
+| **Target**               | [e.g., <= 3 clicks / < 60 seconds; 0 raw error codes, HTTP statuses, or internal field/state names shown in UI] |
+| **Threshold Rationale**  | [e.g., "Target users are non-technical everyday users who abandon onboarding if it requires reading help docs or decoding technical errors"] |
+| **Measurement**          | [e.g., Unmoderated first-time user walkthrough + copy inspection against §5.6 / §8.1] |
+| **Verification**         | [e.g., "Demonstration + Inspection: 5 first-time users complete primary flow unaided; UI copy audit confirms 0 leaked internal terms"] |
 
 **Description:**
 [The system shall ... ]
@@ -531,11 +550,18 @@ erDiagram
 
 ### 8.1 User Interfaces
 
-[Describe the logical characteristics of each interface between the software product and its users. This may include screen layouts, page navigation flows, content constraints, and standards for fonts, icons, and button labels. Reference wireframes or mockups if available.]
+[Describe the human-facing interaction contract from a **first-time everyday user's perspective** (or a first-time developer's perspective for CLI/SDK tools; mark **N/A** with a one-line reason for pure headless/machine-only services). Reference wireframes or mockups if available.]
 
-- [Describe UI requirement 1]
-- [Describe UI requirement 2]
-- [Describe UI requirement 3]
+- **Entry & Core Navigation:** [How a user discovers and enters the feature, primary actions on each screen/view, and plain-language labels — never internal table/module/state names]
+- **Everyday Terminology Guardrails:** [User-facing words to use vs. internal technical terms forbidden in UI copy — e.g., show "Waiting for approval" instead of `PENDING_REVIEW`, "Email address" instead of `user_email`]
+- **Five Mandatory UI States:**
+  - **First-time / Empty state:** [What a brand-new user with no data sees, and the single clear action that gets them started]
+  - **Loading / Waiting state:** [Immediate visual feedback when an action takes noticeable time, preventing duplicate submission]
+  - **Normal & Success state:** [Clear primary CTA and unambiguous confirmation after completion]
+  - **Recoverable Error state:** [Plain-language message from §5.6 + concrete next action; user's entered input is preserved]
+  - **No-Permission / Boundary state:** [Plain explanation of why an action is unavailable and how to request access or unlock it]
+- **Input Forgiveness & Safe Defaults:** [Sensible pre-filled defaults, pickers/selectors over free-text syntax, and forgiving normalization (trim spaces, accept common separators) to prevent avoidable errors]
+- **Destructive Action Protection:** [Which irreversible or high-impact actions provide Undo vs. a plain-language confirmation stating the concrete consequence]
 
 ### 8.2 Hardware Interfaces
 

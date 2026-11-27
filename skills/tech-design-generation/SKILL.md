@@ -94,7 +94,9 @@ If no PRD/SRS found, check for idea draft at `ideas/<feature-name>/draft.md`.
 
 ### Step 3 -- Clarify Only What You Cannot Infer
 
-First infer every answer you can from the upstream PRD/SRS, the idea draft, the scanned project context, and any existing tech-design or ADRs — and state those inferences as explicit assumptions the user can correct. Then ask the user **only** the questions whose answers materially change the design and cannot be inferred. Do not march through a fixed questionnaire or re-ask anything the upstream docs or scan already answer; a strong scan often makes most questions unnecessary. Typical areas that genuinely need input when they cannot be inferred:
+@../shared/user-centric-ux.md
+
+First infer every answer you can from the upstream PRD/SRS, the idea draft, the scanned project context, and any existing tech-design or ADRs — and state those inferences as explicit assumptions the user can correct. Then ask the user **only** the questions whose answers materially change the design and cannot be inferred. Match the user's vocabulary: if the user is non-technical, translate technical trade-offs into concrete experience/cost/timeline choices with a recommended default instead of raw infrastructure jargon. Do not march through a fixed questionnaire or re-ask anything the upstream docs or scan already answer; a strong scan often makes most questions unnecessary. Typical areas that genuinely need input when they cannot be inferred:
 
 - Architecture preference and any mandated patterns to follow.
 - Technical constraints or forbidden technology choices.
@@ -220,7 +222,7 @@ For each component, create a feature spec at `docs/features/{component-name}.md`
 
 ## Key Behaviors
 
-{Implementation-level detail: method signatures, logic steps, field mapping tables, state machines, algorithms. This is where the depth of the traditional §8 detailed design lives.}
+{Implementation-level detail: method signatures, logic steps, field mapping tables, state machines, algorithms. This is where the depth of the traditional §8 detailed design lives. **For human-facing components (UI views, forms, interactive flows, CLI prompts):** also carry forward the SRS §8.1 / §5.6 user-interaction contract — first-time/empty state, loading/waiting feedback, forgiving input normalization/defaults, destructive-action undo or plain-language confirmation, and everyday terminology guardrails — so `code-forge:plan` turns them into explicit tasks rather than dropping them.}
 
 ### {Behavior 1}
 {Detailed description with logic steps, code signatures, data structure transformations}
@@ -236,17 +238,17 @@ For each component, create a feature spec at `docs/features/{component-name}.md`
 
 [Map back to AC-IDs from tech-design §3.6 where applicable. Add component-specific criteria not covered at the feature level.]
 
-> **This table is the acceptance standard.** When no SRS or test-cases document exists, `code-forge:review`'s Acceptance Gate reconciles every **P0/P1** row here against a named passing test and hard-blocks merge on any P0 row with no passing test. Therefore every row must be (a) a single mechanically-testable condition with a concrete Expected Result, (b) tagged with a Priority, and (c) the set must cover — for every P0 behavior — not just the happy path but its boundary, error, and negative conditions. A happy-path-only AC set is the #1 cause of "passes review but is only a demo" and is rejected by the Step 6 quality check.
+> **This table is the acceptance standard.** When no SRS or test-cases document exists, `code-forge:review`'s Acceptance Gate reconciles every **P0/P1** row here against a named passing test and hard-blocks merge on any P0 row with no passing test. Therefore every row must be (a) a single mechanically-testable condition with a concrete Expected Result, (b) tagged with a Priority, and (c) the set must cover — for every P0 behavior — not just the happy path but its boundary, error, and negative conditions. For human-facing components, include testable P0/P1 rows for key everyday-user behaviors (empty state, preserved input on error, plain-language error copy with no leaked internal codes/terms, and undo/confirmation on destructive actions). A happy-path-only AC set is the #1 cause of "passes review but is only a demo" and is rejected by the Step 6 quality check.
 
 | AC-ID | Priority | Criterion | Expected Result | Verification Method |
 |-------|----------|-----------|-----------------|---------------------|
 | AC-{nnn} | P0 | {Given … When … — a single testable happy-path condition} | {Exact observable outcome: return value / status code / persisted state} | {Unit / Integration / E2E — name what to call and what to assert} |
-| AC-{nnn} | P0 | {boundary or error condition for the SAME behavior — invalid input, limit exceeded, missing precondition} | {Specific rejection / error code / message — never "fails"} | {…} |
+| AC-{nnn} | P0 | {boundary or error condition for the SAME behavior — invalid input, limit exceeded, missing precondition} | {Specific rejection / error code / plain-language human-visible message — never "fails"} | {…} |
 | AC-{nnn} | P1 | {negative — what must NOT happen for this component} | {Behavior that should NOT occur is absent} | {…} |
 
 ## Error Handling
 
-{Component-specific error handling: which exceptions, error codes, sanitization rules}
+{Component-specific error handling: which exceptions, error codes, sanitization rules. For human-facing components, specify both the internal/API `error_code` AND the plain-language user-visible message + next action (never leaking raw codes, internal state enums, or field names to non-technical users).}
 
 ## File Structure
 

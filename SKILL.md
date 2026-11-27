@@ -84,8 +84,9 @@ Keep context small.
 2. Read only the child `SKILL.md` matching the user's request.
 3. When a child skill references `skills/shared/project-context.md`, read it if the workflow needs code/project awareness.
 4. When a child skill references `skills/shared/doc-first.md`, apply it before generating or editing docs.
-5. When a child skill invokes the script layer, read `skills/shared/scripts.md` once to resolve `<sf_scripts>`; do not read the scripts' source unless you need to debug them.
-6. Read generation references, templates, or checklists only when that child skill explicitly needs them.
+5. When a child skill references `skills/shared/user-centric-ux.md` (any human-facing spec or user clarification), apply it so end-user interactions and skill questions use an everyday-user perspective rather than programmer jargon.
+6. When a child skill invokes the script layer, read `skills/shared/scripts.md` once to resolve `<sf_scripts>`; do not read the scripts' source unless you need to debug them.
+7. Read generation references, templates, or checklists only when that child skill explicitly needs them.
 
 Do not bulk-load every child skill. Do not read every reference folder just because
 the suite is complex.
@@ -100,6 +101,7 @@ the suite is complex.
 - Every finding in review, audit, analyze, or propagate output must cite concrete files/sections. Do not invent issues.
 - Prefer project-local conventions and existing docs over generic templates.
 - Ask only necessary questions. If existing docs or code provide the answer, use them and state the assumption.
+- Keep engineering rigor in the contract layer (SRS rules, state machines, architecture, APIs), but design every human-facing interaction (UI flows, error copy, onboarding, defaults) — and ask clarifying questions — from an everyday, non-technical user's perspective (`skills/shared/user-centric-ux.md`). For developer tools (CLI/SDK/API), calibrate to a first-time developer who knows nothing about internal implementation.
 
 ## Shared Project Context
 

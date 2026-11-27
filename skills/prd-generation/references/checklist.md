@@ -46,6 +46,7 @@ Use this checklist to validate every generated PRD before delivering it to the u
 - [ ] Mermaid diagrams are included for the user journey and the timeline (the timeline/Gantt diagram may be omitted when the Timeline section is marked N/A for the project profile)
 - [ ] The PRD contains **no** solution architecture diagram — components, services, data stores, and their data flows belong to the tech design (§6), not here
 - [ ] Document does not contain vague or ambiguous language ("good performance", "fast response", "user-friendly", "easy to use", "seamless", "intuitive")
+- [ ] **Human-facing everyday-user perspective (when Human User is "Yes" in §10.1):** Human personas, user stories (§11), capability descriptions (§12), and user journey (§13) use the target user's everyday vocabulary (no leaked DB/API/internal-state jargon for non-technical users), and §13 covers first-time/empty entry and plain-language error recovery rather than only the ideal happy path
 
 ## 3. Consistency Check
 

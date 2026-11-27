@@ -67,9 +67,11 @@ If a usable existing PRD already covers most of what the user is asking for, the
 
 ### Step 2 -- Clarify Only What You Cannot Infer
 
-First infer every answer you can from the scanned project context, any existing docs, and the user's request — and state those inferences as explicit assumptions the user can correct. Then ask the user **only** the questions whose answers materially change the PRD and cannot be inferred. The areas that genuinely tend to need the user:
+@../shared/user-centric-ux.md
 
-- The target user segment and their primary pain points.
+First infer every answer you can from the scanned project context, any existing docs, and the user's request — and state those inferences as explicit assumptions the user can correct. Then ask the user **only** the questions whose answers materially change the PRD and cannot be inferred. Lead with user scenarios, everyday outcomes, and concrete defaults rather than methodology or engineering jargon. The areas that genuinely tend to need the user:
+
+- Who the target user is, their technical comfort level, and what frustrates them today.
 - Business objectives and how success will be measured.
 - Known constraints (timeline, budget, regulatory, technical debt).
 - Stakeholders who must review or approve the PRD.
@@ -117,9 +119,9 @@ The PRD template contains nineteen sections. The following guidelines apply when
 
 **Goals and Non-Goals.** Goals must be specific, measurable, and time-bound. Non-goals are equally important; they tell the team what is explicitly out of scope so energy is not wasted on tangential work.
 
-**User Personas.** Define the personas the evidence actually supports, in table format. Aim for at least two, but treat that as a target, not a floor: if only one real user type is grounded in the evidence, define that one persona rather than inventing a second to hit a number. Each persona should have a name, role, demographic summary, core needs, and pain points. Personas must be referenced later in user stories.
+**User Personas.** Define the personas the evidence actually supports, in table format. Aim for at least two, but treat that as a target, not a floor: if only one real user type is grounded in the evidence, define that one persona rather than inventing a second to hit a number. Each persona should have a name, role, demographic & tech-comfort summary, core needs, and pain points (including where a first-time or non-technical user gets confused or hesitates). Personas must be referenced later in user stories.
 
-**User Stories.** Every user story follows the canonical format: "As a [user type], I want [action] so that [benefit]." Each story carries a one-sentence **Success signal** — the observable outcome that tells us the story is satisfied — and a **Covered by** field listing the `FR-<MODULE>-NNN` requirements that implement it (or `TBD (SRS pending)` when the SRS does not exist yet). Do **not** write Given/When/Then acceptance criteria here; that precision is the SRS's job and duplicating it creates two sources of truth that drift on the first requirement change.
+**User Stories.** Every user story follows the canonical format: "As a [user type], I want [action] so that [benefit]." Write human user stories in the user's everyday words — describing what they are trying to accomplish, not internal system entities or developer operations. Each story carries a one-sentence **Success signal** — the observable outcome that tells us the story is satisfied — and a **Covered by** field listing the `FR-<MODULE>-NNN` requirements that implement it (or `TBD (SRS pending)` when the SRS does not exist yet). Do **not** write Given/When/Then acceptance criteria here; that precision is the SRS's job and duplicating it creates two sources of truth that drift on the first requirement change.
 
 **Capability Scope.** List **business capabilities**, not system behaviors. Each row gets a unique ID following the naming convention described below, a capability name, the user-facing outcome, a priority, a **Priority Rationale**, and a status. If a row needs more than two sentences to describe, it is a system behavior and belongs in the SRS. The Priority Rationale must answer "why this tier and not the one above or below" — referencing user impact, business consequence, or the presence/absence of an acceptable workaround. Never assign a priority without this justification; undefended priorities are flagged during the quality check. §12.1 additionally records capabilities that were considered and deferred — distinct from §9.2 Non-Goals, which are things the product will never do.
 
@@ -133,7 +135,7 @@ The PRD template contains nineteen sections. The following guidelines apply when
 
 Mermaid diagrams make the PRD scannable and visually informative. This skill uses two types of diagrams.
 
-**User Journey Flowcharts.** Use `graph TD` or `graph LR` to show the step-by-step path a user takes through the feature. Include decision nodes for branching logic and clearly label happy-path versus error-path flows. This is the correct level of visual detail for a PRD.
+**User Journey Flowcharts.** Use `graph TD` or `graph LR` to show the step-by-step path a user takes through the feature from an everyday user's eyes (first-time/empty entry, core action, confirmation, and plain-language error recovery — not just the ideal happy path). Include decision nodes for branching logic and clearly label happy-path versus error-path flows. This is the correct level of visual detail for a PRD.
 
 **Gantt Charts for Timelines.** Use `gantt` to lay out phases, milestones, and dependencies over time. Include sections for design, development, testing, and launch. Mark critical-path items. These are the *business-expected* dates; the engineering task breakdown is the tech design's §16, not this.
 

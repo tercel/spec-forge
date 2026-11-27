@@ -161,10 +161,12 @@ Before defining personas, identify **who or what** will consume this feature. No
 
 ### 10.2 Human Personas
 
-| Name          | Role              | Demographics                  | Needs                                      | Pain Points                                |
+> Design human-facing flows for the **lowest tech proficiency** represented here (often a first-time, non-technical everyday user who will not read a manual). Use their everyday vocabulary — not database, API, or internal workflow jargon — across User Stories (§11), Capability Scope (§12), and User Journey (§13).
+
+| Name          | Role              | Demographics & Tech Comfort   | Needs                                      | Pain Points & Friction Moments             |
 |---------------|-------------------|-------------------------------|--------------------------------------------|--------------------------------------------|
-| [Persona 1]   | [Role/Title]      | [Age range, tech proficiency, usage frequency] | [What this persona needs from the product] | [What frustrates this persona today]       |
-| [Persona 2]   | [Role/Title]      | [Age range, tech proficiency, usage frequency] | [What this persona needs from the product] | [What frustrates this persona today]       |
+| [Persona 1]   | [Role/Title]      | [Age range, tech comfort (e.g., non-technical everyday user), usage frequency] | [What this persona wants to accomplish in plain terms] | [What frustrates, confuses, or makes them hesitate today] |
+| [Persona 2]   | [Role/Title]      | [Age range, tech comfort, usage frequency] | [What this persona wants to accomplish in plain terms] | [What frustrates, confuses, or makes them hesitate today] |
 
 ### 10.3 Agent Personas
 
@@ -246,20 +248,19 @@ Before defining personas, identify **who or what** will consume this feature. No
 
 ## 13. User Journey
 
-[Describe the primary user journey through the feature. The Mermaid flowchart below should illustrate the happy path and key decision points. If AI Agent is marked "Yes" in §10.1, include a parallel agent interaction path.]
+[Describe the primary user journey through the feature from the user's perspective — starting with what a **first-time user** sees (empty state / onboarding guidance), through the core action and waiting/confirmation feedback, to **plain-language error recovery** (keeping their entered input and showing what to do next). The Mermaid flowchart below should illustrate the happy path and key decision points. If AI Agent is marked "Yes" in §10.1, include a parallel agent interaction path.]
 
 ```mermaid
 graph TD
     subgraph Human Path
-        A[User lands on entry point] --> B{Is user authenticated?}
-        B -- Yes --> C[Display main feature view]
-        B -- No --> D[Redirect to login]
-        D --> E[User authenticates]
-        E --> C
+        A[User lands on entry point] --> B{First time / empty state?}
+        B -- Yes --> B1[Show guided empty state with one clear starting action]
+        B -- No --> C[Display main feature view]
+        B1 --> C
         C --> F[User performs primary action]
         F --> G{Action successful?}
-        G -- Yes --> H[Display success confirmation]
-        G -- No --> I[Display error message]
+        G -- Yes --> H[Show clear confirmation & next step]
+        G -- No --> I[Show plain-language explanation + keep input + clear fix/retry action]
         I --> F
         H --> J[User continues or exits]
     end
